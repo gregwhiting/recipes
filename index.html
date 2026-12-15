@@ -8,7 +8,7 @@ title: Recipes
 {% assign recipes = site.pages | where_exp: "p", "p.name != 'index.html'" | where_exp: "p", "p.name contains '.md'" | sort: "title" %}
 <ul id="recipe-list">
   {% for recipe in recipes %}
-  <li data-search="{{ recipe.title | downcase | escape }} {{ recipe.content | strip_html | strip_newlines | downcase | escape }}">
+  <li data-search="{{ recipe.title | downcase | escape }} {{ recipe.content | newline_to_br | replace: "<br />", " " | strip_html | strip_newlines | downcase | escape }}">
     <a href="{{ recipe.url | relative_url }}">{{ recipe.title }}</a>
   </li>
   {% endfor %}
