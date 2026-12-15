@@ -1,7 +1,5 @@
 # Roast Tomato Soup
 
-Servings: 6
-
 ## Ingredients
 
 - 3 lbs tomatoes (whole if small, cut if larger)

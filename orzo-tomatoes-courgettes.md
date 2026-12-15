@@ -1,7 +1,5 @@
 # Orzo with Tomatoes, Courgettes, and Corn
 
-Servings: 5
-
 ## Ingredients
 
 - 1 chopped yellow onion

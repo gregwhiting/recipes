@@ -1,7 +1,5 @@
 # Vegetable Lasagna
 
-Servings: 6
-
 ## Ingredients
 
 - 1 can crushed tomatoes (28 oz)

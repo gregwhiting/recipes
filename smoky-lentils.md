@@ -1,7 +1,5 @@
 # Smoky Lentils and Potatoes
 
-Servings: 6
-
 ## Ingredients
 
 - 1 diced onion
