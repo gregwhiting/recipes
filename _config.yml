@@ -1,0 +1,14 @@
+title: Recipes
+baseurl: /recipes
+
+# Every page (each recipe .md file) uses _layouts/default.html.
+# Recipe files need no front matter: the first "# Heading" becomes the title.
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+
+exclude:
+  - README.md
+  - CLAUDE.md

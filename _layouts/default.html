@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.url != "/" and page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+  <style>
+    :root {
+      --bg: #fbfaf7;
+      --fg: #22201c;
+      --muted: #6f6a60;
+      --accent: #b4441f;
+      --rule: #e4e0d6;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1a1917;
+        --fg: #ebe7df;
+        --muted: #a39d92;
+        --accent: #e8825c;
+        --rule: #34322e;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font: 1.0625rem/1.6 Charter, "Iowan Old Style", Georgia, serif;
+    }
+    main { max-width: 40rem; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
+    a { color: var(--accent); }
+    nav { font: 0.9rem system-ui, sans-serif; margin-bottom: 1.5rem; }
+    nav a { text-decoration: none; }
+    h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 0.5rem; }
+    h1 + p { color: var(--muted); font-family: system-ui, sans-serif; font-size: 0.95rem; margin-top: 0; }
+    h2 {
+      font: 600 0.8rem system-ui, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 0.35rem;
+      margin-top: 2.25rem;
+    }
+    ul { padding-left: 1.2rem; }
+    li { margin: 0.25rem 0; }
+    ol { padding-left: 1.4rem; }
+    ol li { margin: 0.75rem 0; }
+    ol li p { margin: 0; }
+
+    /* Index page */
+    #filter {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      margin: 0.5rem 0 1rem;
+      font: 1rem system-ui, sans-serif;
+      color: var(--fg);
+      background: transparent;
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+    }
+    #recipe-list { list-style: none; padding: 0; }
+    #recipe-list li { margin: 0; border-bottom: 1px solid var(--rule); }
+    #recipe-list a { display: block; padding: 0.7rem 0; text-decoration: none; font-size: 1.15rem; }
+    #no-match { color: var(--muted); font-style: italic; }
+
+    @media print {
+      nav, #filter { display: none; }
+      body { background: #fff; color: #000; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    {% if page.url != "/" %}<nav><a href="{{ '/' | relative_url }}">← All recipes</a></nav>{% endif %}
+    {{ content }}
+  </main>
+</body>
+</html>

@@ -1,0 +1,32 @@
+---
+title: Recipes
+---
+<h1>Recipes</h1>
+
+<input id="filter" type="search" placeholder="Search by name or ingredient…" autocomplete="off">
+
+{% assign recipes = site.pages | where_exp: "p", "p.name != 'index.html'" | where_exp: "p", "p.name contains '.md'" | sort: "title" %}
+<ul id="recipe-list">
+  {% for recipe in recipes %}
+  <li data-search="{{ recipe.title | downcase | escape }} {{ recipe.content | strip_html | strip_newlines | downcase | escape }}">
+    <a href="{{ recipe.url | relative_url }}">{{ recipe.title }}</a>
+  </li>
+  {% endfor %}
+</ul>
+<p id="no-match" hidden>No recipes match.</p>
+
+<script>
+  const input = document.getElementById('filter');
+  const items = document.querySelectorAll('#recipe-list li');
+  const none = document.getElementById('no-match');
+  input.addEventListener('input', () => {
+    const terms = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    items.forEach(li => {
+      const match = terms.every(t => li.dataset.search.includes(t));
+      li.hidden = !match;
+      if (match) shown++;
+    });
+    none.hidden = shown > 0;
+  });
+</script>
